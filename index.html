@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eslam Ashraf · Media Buying for Fashion Brands</title>
+<meta name="description" content="Media buying for fashion and e-commerce brands: turn your ads into steady, profitable sales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B1416; --bg-alt:#0E1A1C; --card:#142124; --card-2:#1B2C30; --line:#24383C;
+  --teal:#14B8A6; --teal-light:#5EEAD4; --teal-dark:#0F766E;
+  --orange:#FB923C; --orange-dark:#EA580C;
+  --text:#EEF6F5; --muted:#93A6A4;
+  --on-teal:#032320; --on-orange:#2A1203;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Cairo,system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+html[lang="ar"] body{font-family:Cairo,Manrope,system-ui,sans-serif}
+img{max-width:100%;display:block}
+a{color:var(--teal-light)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+section{padding:80px 0}
+.alt{background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h1,h2,h3{line-height:1.3;margin:0;font-weight:800}
+h1{font-size:clamp(30px,5.5vw,54px)}
+h2{font-size:clamp(26px,4vw,38px);text-align:center}
+.hl{color:var(--teal)}
+.eyebrow{display:inline-block;color:var(--teal-light);background:rgba(20,184,166,.12);border:1px solid rgba(20,184,166,.3);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600}
+.sub{color:var(--muted);font-size:clamp(16px,2vw,19px);max-width:700px;margin:18px auto 0}
+.sec-sub{color:var(--muted);text-align:center;max-width:640px;margin:12px auto 44px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 28px;border-radius:12px;font-weight:800;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background .15s,transform .15s}
+.btn-o{background:var(--orange);color:var(--on-orange)}
+.btn-o:hover{background:var(--orange-dark);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line);padding:9px 14px;font-size:14px;border-radius:10px}
+.btn-ghost:hover{border-color:var(--teal)}
+
+nav{position:sticky;top:0;z-index:10;background:rgba(11,20,22,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.logo{font-weight:800;font-size:19px;color:var(--text);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--teal)}
+.nav-r{display:flex;gap:10px;align-items:center}
+.nav-r .btn-o{padding:10px 18px;font-size:15px}
+@media(max-width:560px){.nav-r .btn-o{display:none}}
+
+.hero{padding:64px 0 72px;text-align:center}
+.hero h1{margin-top:8px}
+.vsl{margin:40px auto 0;max-width:860px;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid var(--line);position:relative}
+.vsl iframe{width:100%;height:100%;border:0}
+.vsl-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--muted)}
+.play{width:84px;height:84px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center}
+.play::after{content:"";border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent var(--on-orange);margin-left:6px}
+.hero-cta{margin-top:32px}
+.note{color:var(--muted);font-size:14px;margin-top:12px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 16px;text-align:center}
+.stat b{display:block;font-size:clamp(26px,3.5vw,34px);color:var(--teal);direction:ltr}
+.stat span{color:var(--muted);font-size:14px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+.pains{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:900px;margin:0 auto}
+@media(max-width:640px){.pains{grid-template-columns:1fr}}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;gap:14px;align-items:flex-start}
+.pain i{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(251,146,60,.14);color:var(--orange);font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pain p{margin:0}
+.callout{text-align:center;margin:36px auto 0;max-width:680px;font-size:clamp(18px,2.4vw,22px);font-weight:700}
+
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:760px;margin:0 auto}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:600}
+.chip.on{border-color:var(--teal);color:var(--teal-light)}
+
+.about{display:grid;grid-template-columns:340px 1fr;gap:44px;align-items:center}
+.about h2{text-align:start}
+.photo{aspect-ratio:1/1;border-radius:20px;background:var(--card-2);border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center}
+.photo img{width:100%;height:100%;object-fit:cover}
+.about p{color:var(--muted);font-size:17px}
+@media(max-width:760px){.about{grid-template-columns:1fr}.photo{max-width:320px;width:100%;margin:0 auto}.about h2{text-align:center}}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.num{width:42px;height:42px;border-radius:12px;background:var(--teal);color:var(--on-teal);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin-bottom:16px}
+.step h3{font-size:19px;margin-bottom:8px}
+.step p{color:var(--muted);margin:0}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.shot{aspect-ratio:16/10;background:var(--card-2);border-bottom:1px solid var(--line);overflow:hidden;cursor:zoom-in}
+.shot img{width:100%;height:100%;object-fit:contain}
+.ph{width:100%;height:100%;min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;text-align:center;padding:12px;border:1px dashed var(--line);border-radius:inherit;cursor:default}
+.card-b{padding:20px 22px 24px}
+.mx{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.mx div{background:var(--card-2);padding:14px 16px}
+.mx b{display:block;font-size:24px;color:var(--teal);direction:ltr;text-align:start}
+.mx span{color:var(--muted);font-size:13px}
+.see{background:none;border:0;padding:0;margin-top:14px;color:var(--teal-light);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.tag{display:inline-block;font-size:13px;color:var(--teal-light);background:rgba(20,184,166,.12);padding:3px 10px;border-radius:999px;font-weight:600}
+.big{font-size:26px;font-weight:800;color:var(--teal);margin:10px 0 2px;white-space:nowrap}
+.card p{color:var(--muted);margin:4px 0 0;font-size:15px}
+
+.fb{columns:3 260px;column-gap:16px}
+.fb-item{break-inside:avoid;margin-bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:zoom-in}
+.fb-item .ph{aspect-ratio:9/12}
+
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px;margin:0 auto}
+.fit-col{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.fit-col h3{font-size:19px;margin-bottom:14px}
+.fit-col ul{list-style:none;margin:0;padding:0}
+.fit-col li{display:flex;gap:10px;margin-bottom:12px;color:var(--muted)}
+.fit-col li::before{flex:none;font-weight:800}
+.yes{border-color:rgba(20,184,166,.45)}
+.yes li::before{content:"✓";color:var(--teal)}
+.no li::before{content:"✕";color:var(--orange)}
+@media(max-width:680px){.fit{grid-template-columns:1fr}}
+
+.form-box{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,40px)}
+.bonus{background:rgba(20,184,166,.1);border:1px solid rgba(20,184,166,.3);border-radius:12px;padding:14px 16px;margin-bottom:22px;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input,select,textarea{width:100%;background:var(--card-2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:13px 14px;font-size:16px;font-family:inherit}
+input::placeholder,textarea::placeholder{color:#6B807E}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(20,184,166,.25)}
+textarea{min-height:100px;resize:vertical}
+.err{color:#FCA5A5;font-size:13px;margin-top:4px}
+.form-box .btn{width:100%;margin-top:6px}
+.ok{display:none;text-align:center;padding:20px 0}
+.ok .check{width:64px;height:64px;border-radius:50%;background:var(--teal);color:var(--on-teal);font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+
+.faq{max-width:760px;margin:0 auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--teal);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin:12px 0 0}
+
+.final{text-align:center}
+.final .btn{margin-top:28px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+dialog{border:0;padding:0;background:transparent;width:min(94vw,1200px);max-width:none;max-height:92vh;overflow:visible}
+dialog::backdrop{background:rgba(3,10,11,.88)}
+dialog img{width:100%;height:auto;max-height:88vh;object-fit:contain;border-radius:12px;margin:0 auto}
+dialog button{position:absolute;top:8px;inset-inline-end:8px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;width:40px;height:40px;font-size:20px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo" data-i18n="brand">Eslam <span>Ashraf</span></a>
+    <div class="nav-r">
+      <button class="btn btn-ghost" id="lang" type="button">العربية</button>
+      <a href="#apply" class="btn btn-o" data-i18n="navCta">Book a call</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 data-i18n="heroTitle"></h1>
+    <p class="sub" data-i18n="heroSub"></p>
+    <div class="vsl" id="vsl"><div class="vsl-ph"><div class="play"></div><span data-i18n="vslPh"></span></div></div>
+    <div class="hero-cta">
+      <a href="#apply" class="btn btn-o" data-i18n="cta"></a>
+      <div class="note" data-i18n="heroNote"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<section class="alt">
+  <div class="wrap">
+    <h2 data-i18n="painTitle"></h2>
+    <p class="sec-sub" data-i18n="painSub"></p>
+    <div class="pains">
+      <div class="pain"><i>?</i><p data-i18n="p1"></p></div>
+      <div class="pain"><i>?</i><p data-i18n="p2"></p></div>
+      <div class="pain"><i>?</i><p data-i18n="p3"></p></div>
+      <div class="pain"><i>?</i><p data-i18n="p4"></p></div>
+    </div>
+    <p class="callout" data-i18n="painCallout"></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-i18n="sysTitle"></h2>
+    <p class="sec-sub" data-i18n="sysSub"></p>
+    <div class="chips">
+      <span class="chip" data-i18n="c1"></span><span class="chip" data-i18n="c2"></span><span class="chip on" data-i18n="c3"></span>
+      <span class="chip" data-i18n="c4"></span><span class="chip" data-i18n="c5"></span><span class="chip" data-i18n="c6"></span>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap about">
+    <div class="photo" id="photo"></div>
+    <div>
+      <h2 data-i18n="aboutTitle"></h2>
+      <p data-i18n="aboutP1"></p>
+      <p data-i18n="aboutP2"></p>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 data-i18n="hTitle"></h2>
+    <p class="sec-sub" data-i18n="hSub"></p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3 data-i18n="h1"></h3><p data-i18n="h1p"></p></div>
+      <div class="step"><div class="num">2</div><h3 data-i18n="h2"></h3><p data-i18n="h2p"></p></div>
+      <div class="step"><div class="num">3</div><h3 data-i18n="h3"></h3><p data-i18n="h3p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="results">
+  <div class="wrap">
+    <h2 data-i18n="resTitle"></h2>
+    <p class="sec-sub" data-i18n="resSub"></p>
+    <div class="cards" id="cases"></div>
+  </div>
+</section>
+
+<section id="feedback">
+  <div class="wrap">
+    <h2 data-i18n="fbTitle"></h2>
+    <p class="sec-sub" data-i18n="fbSub"></p>
+    <div class="fb" id="fb"></div>
+  </div>
+</section>
+
+<section class="alt" id="fit">
+  <div class="wrap">
+    <h2 data-i18n="fitTitle"></h2>
+    <p class="sec-sub" data-i18n="fitSub"></p>
+    <div class="fit">
+      <div class="fit-col yes"><h3 data-i18n="fitYes"></h3><ul><li data-i18n="y1"></li><li data-i18n="y2"></li><li data-i18n="y3"></li></ul></div>
+      <div class="fit-col no"><h3 data-i18n="fitNo"></h3><ul><li data-i18n="n1"></li><li data-i18n="n2"></li><li data-i18n="n3"></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="apply">
+  <div class="wrap">
+    <h2 data-i18n="fTitle"></h2>
+    <p class="sec-sub" data-i18n="fSub"></p>
+    <div class="form-box">
+      <div class="bonus" data-i18n="bonus"></div>
+      <form id="form" novalidate>
+        <div class="row">
+          <div class="field"><label for="f-name" data-i18n="lName"></label><input id="f-name" name="name" required autocomplete="name"><div class="err"></div></div>
+          <div class="field"><label for="f-biz" data-i18n="lBiz"></label><input id="f-biz" name="business" required autocomplete="organization"><div class="err"></div></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="f-phone" data-i18n="lPhone"></label><input id="f-phone" name="whatsapp" type="tel" required autocomplete="tel" placeholder="+20 100 000 0000" dir="ltr"><div class="err"></div></div>
+          <div class="field"><label for="f-email" data-i18n="lEmail"></label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="name@brand.com" dir="ltr"><div class="err"></div></div>
+        </div>
+        <div class="field"><label for="f-site" data-i18n="lSite"></label><input id="f-site" name="website" required dir="ltr" placeholder="yourbrand.com / instagram.com/yourbrand"><div class="err"></div></div>
+        <div class="field"><label for="f-budget" data-i18n="lBudget"></label>
+          <select id="f-budget" name="budget" required>
+            <option value="" data-i18n="bSel"></option>
+            <option value="<20K EGP" data-i18n="b1"></option>
+            <option value="20K-50K EGP" data-i18n="b2"></option>
+            <option value="50K-150K EGP" data-i18n="b3"></option>
+            <option value="150K+ EGP" data-i18n="b4"></option>
+          </select><div class="err"></div></div>
+        <div class="field"><label for="f-goal" data-i18n="lGoal"></label><textarea id="f-goal" name="goal" data-i18n-ph="phGoal"></textarea></div>
+        <button class="btn btn-o" type="submit" data-i18n="submit"></button>
+      </form>
+      <div class="ok" id="ok"><div class="check">✓</div><h3 data-i18n="okT"></h3><p style="color:var(--muted)" data-i18n="okP"></p><a id="wa-btn" class="btn btn-o" href="#" data-i18n="waBtn"></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <h2 data-i18n="qTitle"></h2>
+    <p class="sec-sub"></p>
+    <div class="faq">
+      <details><summary data-i18n="fq1"></summary><p data-i18n="fa1"></p></details>
+      <details><summary data-i18n="fq2"></summary><p data-i18n="fa2"></p></details>
+      <details><summary data-i18n="fq3"></summary><p data-i18n="fa3"></p></details>
+      <details><summary data-i18n="fq4"></summary><p data-i18n="fa4"></p></details>
+      <details><summary data-i18n="fq5"></summary><p data-i18n="fa5"></p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="final">
+  <div class="wrap">
+    <h2 data-i18n="cTitle"></h2>
+    <p class="sub" data-i18n="cSub"></p>
+    <a href="#apply" class="btn btn-o" data-i18n="cta"></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> <span data-i18n="footName"></span></span>
+    <span data-i18n="footTag"></span>
+  </div>
+</footer>
+
+<dialog id="lb"><button type="button" aria-label="Close" onclick="this.parentElement.close()">×</button><img alt=""></dialog>
+
+<script>
+/* ======================= SETTINGS: edit these ======================= */
+// VSL embed URL, e.g. "https://www.youtube.com/embed/VIDEO_ID" (leave empty until recorded)
+const VSL_EMBED_URL = "";
+// Google Sheets Apps Script Web App URL
+const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbyulFrfZ7b6tyHpVjKX-A83pSRQw1fIk3JgzZQWnA8YMbxib3HAK2i12lr7qpflIFg2BQ/exec";
+// WhatsApp number (digits only, with country code)
+const WHATSAPP_NUMBER = "201010115895";
+// Your photo for the "about" section
+const PHOTO = "images/eslam.jpg";
+
+// Trust numbers under the video. XX = still needs your real number.
+const STATS = [
+  { v:'+20',  ar:'براند فاشون وإي كوميرس', en:'Fashion & e-commerce brands' },
+  { v:'+12x', ar:'متوسط الـ ROAS',          en:'Average ROAS' },
+  { v:'+9M',   ar:'جنيه مبيعات حققناها للعملاء',  en:'EGP in sales for clients' },
+  { v:'+600K', ar:'جنيه ميزانيات إعلانية أدرناها', en:'EGP in ad spend managed' }
+];
+
+// Case studies: put each Ads Manager screenshot in images/results/ with the name below.
+const CASES = [
+  { img:'images/results/case-1.png',
+    tag:{ ar:'براند أثواب رجالي · أقل من شهر', en:"Men's thobe brand · under 1 month" },
+    big:{ ar:'ROAS من 9 لـ 22.6', en:'ROAS from 9 to 22.6' },
+    text:{ ar:'206 أوردر و324 ألف جنيه مبيعات من 14 ألف جنيه إعلانات. ظبطنا الموقع، الترافيك، الكرييتيفز، والتسعير.', en:'206 orders and EGP 324K in sales from EGP 14K in ad spend. We fixed the website, traffic, creatives and pricing.' },
+    metrics:[
+      { v:'22.63', ar:'ROAS', en:'ROAS' },
+      { v:'324K', ar:'مبيعات (جنيه)', en:'Sales (EGP)' },
+      { v:'206', ar:'أوردر', en:'Orders' },
+      { v:'14.3K', ar:'صرف إعلاني (جنيه)', en:'Ad spend (EGP)' }
+    ] },
+  { img:'images/results/case-2.png',
+    tag:{ ar:'براند أزياء رجالي (Old Money) · شهر لشهر ونص', en:"Men's fashion brand (Old Money) · 1–1.5 months" },
+    big:{ ar:'ROAS من 4 لـ 12', en:'ROAS from 4 to 12' },
+    text:{ ar:'كان بيبيع بـ 100–200 ألف في الشهر وبـ ROAS حوالي 4–5. ظبطنا الكرييتيف والهوية، الموقع، ورحلة العميل، فوصل لـ 1,351 أوردر بـ ROAS 12.', en:'It was selling EGP 100–200K a month at a ROAS of about 4–5. We fixed the creatives and brand identity, the website and the customer journey, reaching 1,351 orders at a ROAS of 12.' },
+    metrics:[
+      { v:'12.07', ar:'ROAS', en:'ROAS' },
+      { v:'1.96M', ar:'مبيعات (جنيه)', en:'Sales (EGP)' },
+      { v:'1,351', ar:'أوردر', en:'Orders' },
+      { v:'162.6K', ar:'صرف إعلاني (جنيه)', en:'Ad spend (EGP)' }
+    ] },
+  { img:'images/results/case-3.png',
+    tag:{ ar:'براند أزياء رجالي · شهر', en:"Men's fashion brand · 1 month" },
+    big:{ ar:'ROAS من 6.2 لـ 11.6', en:'ROAS from 6.2 to 11.6' },
+    text:{ ar:'المنتج مكانش عليه طلب قوي. طلّعنا منتجات جديدة بكرييتيف مناسب ليها وظبطنا المحتوى، فالكامبينز الجديدة وصلت لـ ROAS من 11.5 لـ 13.', en:"The product didn't have strong demand. We launched new products with creatives made for them and reworked the content, and the new campaigns hit a ROAS of 11.5 to 13." },
+    metrics:[
+      { v:'11.03', ar:'ROAS', en:'ROAS' },
+      { v:'1.5M', ar:'مبيعات (جنيه)', en:'Sales (EGP)' },
+      { v:'1,139', ar:'أوردر', en:'Orders' },
+      { v:'135.9K', ar:'صرف إعلاني (جنيه)', en:'Ad spend (EGP)' }
+    ] }
+];
+
+// Client feedback screenshots (WhatsApp messages, reviews...): put them in images/feedback/
+// and list them here, e.g. ['images/feedback/1.jpg','images/feedback/2.jpg'].
+// While the list is empty, the whole "What clients say" section stays hidden.
+const FEEDBACK = [];
+/* ==================================================================== */
+
+const T = {
+  ar:{
+    brand:'اسلام <span>اشرف</span>', navCta:'احجز مكالمة', eyebrow:'ميديا باينج لبراندات الفاشون',
+    heroTitle:'<bdi dir="ltr"><span class="hl">Business Partner</span>,<br>Not just a Media Buyer</bdi>',
+    heroSub:'لو إنت صاحب براند فاشون، وبتصرف Budget على الـAds كل شهر، الفيديو ده ليك.',
+    vslPh:'الفيديو قريبًا', cta:'قدّم على مكالمة استراتيجية مجانية', heroNote:'بياخد دقيقة واحدة. من غير أي التزام.',
+    painTitle:'ده بيحصل <span class="hl">معاك؟</span>', painSub:'أكيد مر عليك حاجة من دول...',
+    p1:'أيام المبيعات فيها كويسة جدًا، وأيام تانية تلاقي الأرقام وقعت فجأة.',
+    p2:'كل ما بتحاول تزود الـBudget علشان تعمل Scaling للبراند، تلاقي الـCPA بدأ يعلى والـROAS بيقل.',
+    p3:'بتغير في الـCampaigns وتجرب Creatives جديدة، وتفضل مش عارف إيه اللي فعلًا مأثر على النتائج، وإيه اللي محتاج تشتغل عليه الأول.',
+    p4:'بتصرف Budget أكتر، ولسه بتواجه نفس المشاكل، ومش عارف إزاي تحافظ على مبيعات مستقرة وتعمل Scaling للبراند.',
+    painCallout:'لو الكلام ده قريب من اللي بيحصل معاك، فالمشكلة غالبًا مش في الـBudget. المشكلة في <span class="hl">طريقة إدارة الماركتينج والـAds</span> من الأساس.',
+    sysTitle:'الإعلانات جزء من <span class="hl">منظومة أكبر</span>',
+    sysSub:'الميديا باينج مش مجرد إننا نعمل Campaign، نختار Audience، نحط Budget ونستنى المبيعات. النتيجة بتتأثر بكل دول، وعشان كده مش كل مشكلة حلها نغير الكامبين أو نزود الميزانية.',
+    c1:'المنتج', c2:'الأوفر', c3:'الكرييتيفز', c4:'رحلة العميل', c5:'تجربة الموقع', c6:'تحليل الأرقام والقرارات',
+    photoPh:'صورتك هنا',
+    aboutTitle:'أنا <span class="hl">اسلام اشرف</span>',
+    aboutP1:'ميديا باير بشتغل مع براندات الإي كوميرس، وبشكل أساسي براندات الفاشون، علشان أساعدهم يطوروا أداء إعلاناتهم ويبنوا نظام ماركتينج أكفأ وقابل للتوسع.',
+    aboutP2:'طريقة شغلي مش قائمة على تشغيل الإعلانات وخلاص. بنبدأ بفهم البراند نفسه، وبعدها نبني الاستراتيجية المناسبة لمرحلته.',
+    hTitle:'النتايج دي <span class="hl">مش صدفة</span>', hSub:'وراها نظام واضح بمشي بيه مع أي كلاينت، في 3 مراحل.',
+    h1:'Analysis', h1p:'بنفهم البراند والمرحلة اللي هو فيها وأهدافه، ونراجع الـCampaigns، الـProducts، الـOffers، الـWebsite، والسوق والمنافسين، ونعرف العميل بيخرج قبل الشراء فين وليه.',
+    h2:'Strategy', h2p:'بنحدد هنشتغل على أنهي Offers، وهنختبر أنهي Angles، وإزاي نوزع الـBudget، ونرتب الأولويات علشان كل تيست يبقى ليه هدف واضح.',
+    h3:'<bdi dir="ltr">Testing & Optimization</bdi>', h3p:'بنختبر الـCreatives، الـAngles، والـOffers، ونتابع الـCPA والـROAS باستمرار، ونقرر بالداتا نكمل على إيه، نغير إيه، وإمتى نزود الـBudget.',
+    resTitle:'نتايج <span class="hl">حقيقية</span>', resSub:'أرقام حقيقية من الحسابات الإعلانية لبراندات اشتغلنا معاها، وكل نتيجة معاها السكرين شوت كدليل.',
+    shotPh:'سكرين شوت من Ads Manager', seeShot:'شوف السكرين شوت ←',
+    fbTitle:'رأي <span class="hl">العملاء</span>', fbSub:'رسايل حقيقية من أصحاب البراندات بعد شغلنا معاهم.',
+    fbPh:'سكرين شوت فيدباك عميل',
+    fitTitle:'مناسب <span class="hl">ليك؟</span>', fitSub:'بشتغل مع عدد محدود من البراندات، علشان كده مهم نكون مناسبين لبعض.',
+    fitYes:'مناسب ليك لو', y1:'عندك براند فاشون أو إي كوميرس شغال وبيبيع بالفعل.', y2:'بتصرف على الإعلانات كل شهر وعايز تكبر.', y3:'عايز قرارات مبنية على أرقام، مش تخمين.',
+    fitNo:'مش مناسب لو', n1:'لسه بتبدأ من الصفر ومعندكش منتج متجرّب.', n2:'مستني نتايج سحرية في أسبوع.', n3:'مش مستعد تختبر وتطور الأوفر والكرييتيفز.',
+    fTitle:'قدّم على <span class="hl">مكالمة استراتيجية مجانية</span>',
+    fSub:'جاوب على كام سؤال عن البراند بتاعك. هنراجع البيانات، ولو شايفين إن في Fit بينا هنتواصل معاك نحدد ميتينج.',
+    bonus:'في الميتينج هنراجع حسابك الإعلاني ونقولك <b>أهم 3 حاجات تقدر تحسنها فورًا</b>، حتى لو مشتغلناش مع بعض.',
+    lName:'الاسم', lBiz:'اسم البراند', lPhone:'رقم الواتساب', lEmail:'الإيميل', lSite:'لينك الموقع أو الإنستجرام',
+    lBudget:'ميزانية الإعلانات الشهرية', bSel:'اختار', b1:'أقل من 20 ألف جنيه', b2:'20 – 50 ألف جنيه', b3:'50 – 150 ألف جنيه', b4:'أكتر من 150 ألف جنيه',
+    lGoal:'إيه أكبر تحدي بيواجهك في الإعلانات دلوقتي؟', phGoal:'المبيعات مش مستقرة، الـ ROAS بيقل لما بزود الميزانية...',
+    submit:'ابعت طلبي', okT:'تم استلام طلبك', okP:'خطوة أخيرة: ابعتلي بياناتك على الواتساب علشان أرد عليك أسرع. جاري فتح الواتساب...',
+    waBtn:'كمّل على الواتساب', waHi:'أهلًا اسلام، لسه مقدّم على موقعك.', waGoal:'التحدي',
+    qTitle:'أسئلة <span class="hl">شائعة</span>',
+    fq1:'بتشتغل على أنهي منصات؟', fa1:'أساسًا Meta (فيسبوك وإنستجرام)، وكمان TikTok وSnapchat حسب جمهور البراند.',
+    fq2:'لازم يكون عندي موقع؟', fa2:'الأفضل يكون عندك متجر أونلاين، ولو بتبيع من الإنستجرام بس هنشوف الأنسب ليك في المكالمة.',
+    fq3:'إمتى هشوف نتايج؟', fa3:'أول أسابيع بتكون تيستنج وفهم للأرقام. النتايج المستقرة عادةً بتبان خلال 30 لـ 60 يوم، حسب البراند والأوفر.',
+    fq4:'محتاج ميزانية كبيرة؟', fa4:'لأ. بنبدأ بميزانية مناسبة لمرحلة البراند، وبنزوّد بس على اللي بيحقق ربح.',
+    fq5:'في عقد طويل؟', fa5:'لأ. تكمل معايا علشان النتايج كويسة، مش علشان عقد.',
+    cTitle:'جاهز تحوّل إعلاناتك لـ<span class="hl">مبيعات ثابتة؟</span>', cSub:'الخطوة الجاية بسيطة: املأ الفورم ونشوف إزاي نكبّر البراند بتاعك.',
+    footName:'اسلام اشرف', footTag:'ميديا باينج لبراندات الفاشون',
+    errReq:'الخانة دي مطلوبة', errEmail:'اكتب إيميل صحيح', sending:'جاري الإرسال...', langBtn:'English'
+  },
+  en:{
+    brand:'Eslam <span>Ashraf</span>', navCta:'Book a call', eyebrow:'Media buying for fashion brands',
+    heroTitle:'<span class="hl">Business Partner</span>,<br>Not just a Media Buyer',
+    heroSub:'If you own a fashion brand and spend a budget on ads every month, this video is for you.',
+    vslPh:'Video coming soon', cta:'Apply for a free strategy call', heroNote:'Takes one minute. No commitment.',
+    painTitle:'Does this sound <span class="hl">familiar?</span>', painSub:"You've probably been through some of these...",
+    p1:'Some days sales are great, and other days the numbers suddenly drop.',
+    p2:'Every time you raise the budget to scale the brand, CPA starts rising and ROAS drops.',
+    p3:"You change campaigns and test new creatives, but you still can't tell what's really driving results, or what to work on first.",
+    p4:"You keep spending more, still face the same problems, and don't know how to keep sales stable and scale the brand.",
+    painCallout:"If any of this is happening, the problem probably isn't your budget. It's <span class=\"hl\">how your marketing and ads are managed</span> in the first place.",
+    sysTitle:'Ads are part of a <span class="hl">bigger system</span>',
+    sysSub:"Media buying isn't just a campaign, an audience and a budget. Results depend on all of these, so not every sales problem is fixed by changing the campaign or raising the budget.",
+    c1:'Product', c2:'Offer', c3:'Creatives', c4:'Customer journey', c5:'Website experience', c6:'Data and decisions',
+    photoPh:'Your photo here',
+    aboutTitle:'I\'m <span class="hl">Eslam Ashraf</span>',
+    aboutP1:'A media buyer working with e-commerce brands, mainly fashion brands, helping them improve ad performance and build a more efficient, scalable marketing system.',
+    aboutP2:"I don't just run ads. We start by understanding the brand itself, then build the strategy that fits its stage.",
+    hTitle:'These results are <span class="hl">no accident</span>', hSub:'Behind them is a clear system I follow with every client, in 3 stages.',
+    h1:'Analysis', h1p:"We understand the brand, its stage and goals, and review the campaigns, products, offers, website, market and competitors, including where and why customers leave before buying.",
+    h2:'Strategy', h2p:'We decide which offers to work on, which angles to test and how to split the budget, and set priorities so every test has a clear goal.',
+    h3:'Testing and Optimization', h3p:'We test creatives, angles and offers, track CPA and ROAS continuously, and let the data decide what to keep, what to change, and when to raise the budget.',
+    resTitle:'Real <span class="hl">results</span>', resSub:'Real numbers from the ad accounts of brands we worked with, each with its screenshot as proof.',
+    shotPh:'Ads Manager screenshot', seeShot:'See the screenshot →',
+    fbTitle:'What clients <span class="hl">say</span>', fbSub:'Real messages from brand owners after working together.',
+    fbPh:'Client feedback screenshot',
+    fitTitle:'Is this <span class="hl">for you?</span>', fitSub:'I work with a limited number of brands, so it matters that we\'re a good fit.',
+    fitYes:'A good fit if', y1:'You run a fashion or e-commerce brand that already sells.', y2:'You spend on ads every month and want to grow.', y3:'You want decisions based on numbers, not guesswork.',
+    fitNo:'Not a fit if', n1:"You're starting from zero without a proven product.", n2:'You expect magic results in a week.', n3:"You're not ready to test and improve offers and creatives.",
+    fTitle:'Apply for a <span class="hl">free strategy call</span>',
+    fSub:"Answer a few questions about your brand. We'll review it, and if we're a good fit, we'll contact you to book a meeting.",
+    bonus:"On the call we'll review your ad account and tell you <b>the 3 things you can improve right away</b>, even if we don't work together.",
+    lName:'Name', lBiz:'Brand name', lPhone:'WhatsApp number', lEmail:'Email', lSite:'Store or Instagram link',
+    lBudget:'Monthly ad budget', bSel:'Choose one', b1:'Less than EGP 20K', b2:'EGP 20K – 50K', b3:'EGP 50K – 150K', b4:'More than EGP 150K',
+    lGoal:"What's your biggest ads challenge right now?", phGoal:'Sales aren\'t stable, ROAS drops when I raise the budget...',
+    submit:'Send my application', okT:'Application received', okP:'One last step: send me your details on WhatsApp so I can reply faster. Opening WhatsApp...',
+    waBtn:'Continue on WhatsApp', waHi:'Hi Eslam, I just applied on your website.', waGoal:'Challenge',
+    qTitle:'Frequently asked <span class="hl">questions</span>',
+    fq1:'Which platforms do you run ads on?', fa1:'Mainly Meta (Facebook and Instagram), plus TikTok and Snapchat depending on your audience.',
+    fq2:'Do I need a website?', fa2:"An online store is best. If you only sell through Instagram, we'll figure out what fits you on the call.",
+    fq3:'How soon will I see results?', fa3:'The first weeks are testing and learning the numbers. Stable results usually show within 30 to 60 days, depending on the brand and offer.',
+    fq4:'Do I need a big budget?', fa4:"No. We start with a budget that fits your brand's stage and only scale what's profitable.",
+    fq5:'Is there a long contract?', fa5:'No. You stay because the results are good, not because of a contract.',
+    cTitle:'Ready to turn your ads into <span class="hl">steady sales?</span>', cSub:"The next step is simple: fill in the form and let's see how to grow your brand.",
+    footName:'Eslam Ashraf', footTag:'Media buying for fashion brands',
+    errReq:'This field is required', errEmail:'Enter a valid email', sending:'Sending...', langBtn:'العربية'
+  }
+};
+
+const $ = s => document.querySelector(s);
+const lb = $('#lb');
+function zoom(src){ lb.querySelector('img').src = src; lb.showModal(); }
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+// Image with a placeholder if the file isn't there yet
+function pic(src, phKey, cls){
+  const box = document.createElement('div'); if (cls) box.className = cls;
+  const img = new Image(); img.src = src; img.alt = ''; img.loading = 'lazy';
+  img.onerror = () => { box.innerHTML = '<div class="ph">' + T[lang][phKey] + '</div>'; box.onclick = null; box.style.cursor = 'default'; };
+  box.appendChild(img); box.onclick = () => zoom(src);
+  return box;
+}
+
+function renderData(){
+  const L = lang;
+  $('#stats').innerHTML = STATS.map(s => `<div class="stat"><b>${s.v}</b><span>${s[L]}</span></div>`).join('');
+  const cases = $('#cases'); cases.innerHTML = '';
+  CASES.forEach(c => {
+    const card = document.createElement('div'); card.className = 'card';
+    if (c.metrics) card.insertAdjacentHTML('beforeend', `<div class="mx">${c.metrics.map(m => `<div><b>${m.v}</b><span>${m[L]}</span></div>`).join('')}</div>`);
+    else card.appendChild(pic(c.img, 'shotPh', 'shot'));
+    card.insertAdjacentHTML('beforeend', `<div class="card-b"><span class="tag">${c.tag[L]}</span><div class="big">${c.big[L]}</div><p>${c.text[L]}</p>${c.metrics ? `<button type="button" class="see" data-src="${c.img}">${T[L].seeShot}</button>` : ''}</div>`);
+    cases.appendChild(card);
+  });
+  cases.querySelectorAll('.see').forEach(b => b.onclick = () => zoom(b.dataset.src));
+  const noFb = FEEDBACK.length === 0;
+  $('#feedback').hidden = noFb;
+  // keep the alternating section backgrounds when the feedback section is hidden
+  ['#fit','#apply','#faq','#final'].forEach(s => {
+    const el = $(s); if (el.dataset.alt0 === undefined) el.dataset.alt0 = el.classList.contains('alt');
+    el.classList.toggle('alt', noFb ? el.dataset.alt0 !== 'true' : el.dataset.alt0 === 'true');
+  });
+  const fb = $('#fb'); fb.innerHTML = '';
+  FEEDBACK.forEach(src => fb.appendChild(pic(src, 'fbPh', 'fb-item')));
+  const ph = $('#photo'); ph.innerHTML = '';
+  const img = new Image(); img.src = PHOTO; img.alt = 'Eslam Ashraf';
+  img.onerror = () => { ph.textContent = T[lang].photoPh; };
+  ph.appendChild(img);
+}
+
+// The site always opens in English; the "العربية" button switches to Arabic.
+let lang = 'en';
+try { localStorage.removeItem('lang'); } catch(e){}
+
+// In Arabic text, wrap English words (Budget, ROAS, Creatives...) so they keep their place in the sentence
+function isoLatin(html){
+  if (html.indexOf('<bdi') !== -1) return html;
+  return html.split(/(<[^>]+>)/).map(p => p.startsWith('<') ? p :
+    p.replace(/[A-Za-z][A-Za-z0-9]*(?:[ &\-][A-Za-z][A-Za-z0-9]*)*/g, m => '<bdi>' + m + '</bdi>')).join('');
+}
+
+function setLang(l){
+  lang = l; const d = T[l];
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => { const v = d[el.dataset.i18n]; if (v != null) el.innerHTML = l === 'ar' ? isoLatin(v) : v; });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = d[el.dataset.i18nPh]; });
+  $('#lang').textContent = d.langBtn;
+  document.querySelectorAll('.err').forEach(e => e.textContent = '');
+  renderData();
+}
+$('#lang').addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
+$('#yr').textContent = new Date().getFullYear();
+
+if (VSL_EMBED_URL) {
+  $('#vsl').innerHTML = '<iframe src="' + VSL_EMBED_URL + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="VSL"></iframe>';
+}
+
+const form = $('#form');
+form.querySelectorAll('input,select,textarea').forEach(el => el.addEventListener('input', () => {
+  const e = el.parentElement.querySelector('.err'); if (e) e.textContent = '';
+}));
+form.addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const d = T[lang]; let ok = true;
+  form.querySelectorAll('[required]').forEach(el => {
+    const e = el.parentElement.querySelector('.err'); let msg = '';
+    if (!el.value.trim()) msg = d.errReq;
+    else if (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value)) msg = d.errEmail;
+    if (e) e.textContent = msg; if (msg) ok = false;
+  });
+  if (!ok) { form.querySelector('.err:not(:empty)').parentElement.querySelector('input,select').focus(); return; }
+  const btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = d.sending;
+  const fd = new FormData(form); fd.append('language', lang);
+
+  // 1) Save the lead to Google Sheets (max 5s wait; keepalive lets it finish after leaving the page)
+  if (GOOGLE_SHEETS_URL) {
+    try {
+      await Promise.race([
+        fetch(GOOGLE_SHEETS_URL, { method:'POST', mode:'no-cors', keepalive:true, body:new URLSearchParams(fd) }),
+        new Promise(r => setTimeout(r, 5000))
+      ]);
+    } catch(e) {}
+  }
+
+  // 2) Open WhatsApp with the lead's details already written
+  const budgetText = form.budget.options[form.budget.selectedIndex].text;
+  const msg = [d.waHi, '',
+    d.lName + ': ' + fd.get('name'),
+    d.lBiz + ': ' + fd.get('business'),
+    d.lSite + ': ' + fd.get('website'),
+    d.lBudget + ': ' + budgetText,
+    fd.get('goal') ? d.waGoal + ': ' + fd.get('goal') : ''
+  ].filter((x, i) => x || i === 1).join('\n');
+  const waLink = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
+
+  $('#wa-btn').href = waLink;
+  form.style.display = 'none'; $('#ok').style.display = 'block';
+  $('#ok').scrollIntoView({ block:'center' });
+  setTimeout(() => { location.href = waLink; }, 2500);
+});
+
+setLang(lang);
+</script>
+</body>
+</html>
