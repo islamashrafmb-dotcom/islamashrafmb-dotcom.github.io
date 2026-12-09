@@ -151,14 +151,21 @@ details p{color:var(--muted);margin:12px 0 0}
 
 .final{text-align:center}
 .final .btn{margin-top:28px}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
-footer[hidden]{display:none}
-.soc{width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--text);background:var(--card);border:1px solid var(--line);transition:color .15s,border-color .15s,transform .15s}
-.soc svg{width:22px;height:22px}
-.soc:hover{color:var(--teal);border-color:var(--teal);transform:translateY(-2px)}
-.soc[hidden]{display:none}
-footer .copy{flex-basis:100%;text-align:center}
+footer{background:var(--bg-alt);border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+footer .wrap{max-width:720px}
+.f-name{font-size:clamp(28px,6vw,38px);font-weight:900;color:var(--text);padding:44px 0 30px}
+.f-name span{color:var(--teal)}
+.f-name::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange);margin-inline-start:6px}
+.f-row{border-top:1px solid var(--line);padding:28px 0}
+.f-mail{color:var(--text);font-weight:700;font-size:17px;text-decoration:none;font-family:'Manrope',sans-serif}
+.f-mail:hover{color:var(--teal)}
+.f-label{font-size:13px;color:var(--muted);margin-bottom:16px}
+.f-links{display:flex;justify-content:space-around;flex-wrap:wrap;gap:14px}
+.f-links a{color:var(--text);font-weight:700;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-family:'Manrope',sans-serif;transition:color .15s}
+.f-links a:hover{color:var(--teal)}
+.f-arr{color:var(--teal);font-size:15px}
+.f-links a[hidden]{display:none}
+footer .copy{font-size:13px;padding:22px 0}
 
 dialog{border:0;padding:0;background:transparent;width:min(94vw,1200px);max-width:none;max-height:92vh;overflow:visible}
 dialog::backdrop{background:rgba(3,10,11,.88)}
@@ -317,9 +324,16 @@ dialog button{position:absolute;top:8px;inset-inline-end:8px;background:var(--ca
 
 <footer>
   <div class="wrap">
-    <a class="soc" id="soc-ig" href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a>
-    <a class="soc" id="soc-tt" href="#" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7a4.5 4.5 0 0 1-4.4-4.7z"/></svg></a>
-    <div class="copy">© <span id="yr"></span> <span data-i18n="footName"></span></div>
+    <div class="f-name" data-i18n="brand"></div>
+    <div class="f-row"><a class="f-mail" id="f-mail" href="#" dir="ltr"></a></div>
+    <div class="f-row">
+      <div class="f-label" data-i18n="footLinks"></div>
+      <div class="f-links">
+        <a id="soc-ig" href="#" target="_blank" rel="noopener"><span class="f-arr">↗</span>Instagram</a>
+        <a id="soc-tt" href="#" target="_blank" rel="noopener"><span class="f-arr">↗</span>TikTok</a>
+      </div>
+    </div>
+    <div class="f-row copy">© <span id="yr"></span> <span data-i18n="footName"></span></div>
   </div>
 </footer>
 
@@ -337,6 +351,8 @@ const WHATSAPP_NUMBER = "201010115895";
 // Social links shown at the bottom of the page. Empty = that icon is hidden.
 const INSTAGRAM_URL = "https://www.instagram.com/eslvm.ashraf/";
 const TIKTOK_URL = "https://www.tiktok.com/@eslamashraf.mb";
+// Email shown in the footer (opens the visitor's mail app). Empty = hidden.
+const EMAIL = "islamashrafmb@gmail.com";
 // Your photo for the "about" section
 const PHOTO = "images/eslam.jpg";
 
@@ -433,7 +449,7 @@ const T = {
     fq4:'محتاج ميزانية كبيرة؟', fa4:'لأ. بنبدأ بميزانية مناسبة لمرحلة البراند، وبنزوّد بس على اللي بيحقق ربح.',
     fq5:'في عقد طويل؟', fa5:'لأ. تكمل معايا علشان النتايج كويسة، مش علشان عقد.',
     cTitle:'جاهز تحوّل إعلاناتك لـ<span class="hl">مبيعات ثابتة؟</span>', cSub:'الخطوة الجاية بسيطة: املأ الفورم ونشوف إزاي نكبّر البراند بتاعك.',
-    footName:'اسلام اشرف', footTag:'ميديا باينج لبراندات الفاشون',
+    footName:'اسلام اشرف', footLinks:'روابط سريعة', footTag:'ميديا باينج لبراندات الفاشون',
     errReq:'الخانة دي مطلوبة', errEmail:'اكتب إيميل صحيح', sending:'جاري الإرسال...', langBtn:'English'
   },
   en:{
@@ -480,7 +496,7 @@ const T = {
     fq4:'Do I need a big budget?', fa4:"No. We start with a budget that fits your brand's stage and only scale what's profitable.",
     fq5:'Is there a long contract?', fa5:'No. You stay because the results are good, not because of a contract.',
     cTitle:'Ready to turn your ads into <span class="hl">steady sales?</span>', cSub:"The next step is simple: fill in the form and let's see how to grow your brand.",
-    footName:'Eslam Ashraf', footTag:'Media buying for fashion brands',
+    footName:'Eslam Ashraf', footLinks:'Quick links', footTag:'Media buying for fashion brands',
     errReq:'This field is required', errEmail:'Enter a valid email', sending:'Sending...', langBtn:'العربية'
   }
 };
@@ -549,6 +565,7 @@ function setLang(l){
 }
 $('#lang').addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
 [['#soc-ig', INSTAGRAM_URL], ['#soc-tt', TIKTOK_URL]].forEach(([id, url]) => { const a = $(id); a.hidden = !url; if (url) a.href = url; });
+if (EMAIL) { $('#f-mail').href = 'mailto:' + EMAIL; $('#f-mail').textContent = EMAIL; } else $('#f-mail').parentElement.hidden = true;
 $('#yr').textContent = new Date().getFullYear();
 
 if (VSL_EMBED_URL) {
