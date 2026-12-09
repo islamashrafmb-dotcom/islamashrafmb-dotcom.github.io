@@ -22,7 +22,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,'Baloo 
 html[lang="ar"] body{font-family:'Baloo Bhaijaan 2',Manrope,system-ui,sans-serif}
 /* His name (top bar + footer) and the hero headline use a display font */
 .logo,.f-name,.hero h1{font-family:Lalezar,'Baloo Bhaijaan 2',sans-serif!important;font-weight:400;letter-spacing:.2px}
-.hero h1{line-height:1.25}
+.hero h1{line-height:1.4}
 .logo{font-size:25px!important}
 img{max-width:100%;display:block}
 a{color:var(--teal-light)}
@@ -92,7 +92,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .photo{aspect-ratio:1/1;border-radius:20px;background:var(--card-2);border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center}
 .photo img{width:100%;height:100%;object-fit:cover}
 .about p{color:var(--muted);font-size:17px}
-@media(max-width:760px){.about{grid-template-columns:1fr}.photo{max-width:320px;width:100%;margin:0 auto}.about h2{text-align:center}}
+@media(max-width:760px){.about{grid-template-columns:1fr}.about h2{text-align:center}}
 
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
@@ -171,6 +171,53 @@ footer .wrap{max-width:720px}
 .f-links a[hidden]{display:none}
 footer .copy{font-size:13px;padding:22px 0}
 
+/* ---------- Life: motion and hand-made touches ---------- */
+/* Hero: soft moving glows + faint dot grid behind the headline */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(rgba(94,234,212,.13) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%)}
+.glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.45;pointer-events:none}
+.glow.g1{width:420px;height:420px;background:#14B8A6;top:-140px;inset-inline-start:-120px;animation:drift1 14s ease-in-out infinite alternate}
+.glow.g2{width:360px;height:360px;background:#FB923C;top:120px;inset-inline-end:-140px;opacity:.28;animation:drift2 17s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(120px,80px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-100px,60px) scale(.9)}}
+/* Hand-drawn orange underline under "Business Partner" */
+.scribble{position:relative;display:inline-block}
+.scribble::after{content:"";position:absolute;left:-3%;bottom:-.16em;width:106%;height:.32em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M4 14 C 60 4, 120 6, 170 9 S 260 14, 296 5' fill='none' stroke='%23FB923C' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center/100% 100%;clip-path:inset(0 100% 0 0);animation:draw 1.1s .5s cubic-bezier(.6,.1,.3,1) forwards}
+@keyframes draw{to{clip-path:inset(0 0 0 0)}}
+/* Play button ripple */
+.play{position:relative}
+.play::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--orange);animation:ripple 2.2s ease-out infinite}
+@keyframes ripple{from{transform:scale(1);opacity:.8}to{transform:scale(1.8);opacity:0}}
+/* Moving strip of platforms and keywords */
+.marquee{direction:ltr;overflow:hidden;border-top:1px solid var(--line);background:var(--bg-alt);padding:16px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mq 28s linear infinite}
+.mq-track span{display:inline-flex;align-items:center;gap:28px;padding-inline-end:28px;font-weight:800;font-size:18px;color:var(--muted);white-space:nowrap}
+.mq-track span::after{content:"✦";color:var(--teal);font-size:14px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* Cards react to the mouse */
+.pain,.step,.card,.fit-col,.stat{transition:transform .25s,border-color .25s,box-shadow .25s}
+.pain:hover,.step:hover,.card:hover,.stat:hover{transform:translateY(-4px);border-color:rgba(20,184,166,.5);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.pain i{animation:wobble 3.5s ease-in-out infinite}
+.pain:nth-child(2) i{animation-delay:.4s}.pain:nth-child(3) i{animation-delay:.8s}.pain:nth-child(4) i{animation-delay:1.2s}
+@keyframes wobble{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-14deg)}90%{transform:rotate(12deg)}95%{transform:rotate(-6deg)}}
+/* The "system" chips light up one after another */
+.chip{transition:border-color .4s,color .4s,background .4s,transform .4s}
+.chip.on{background:rgba(20,184,166,.12);transform:translateY(-3px)}
+/* Photo: tilted teal frame + hand-written hello sticker */
+.photo-wrap{position:relative}
+.photo-wrap::before{content:"";position:absolute;inset:0;border:2px solid var(--teal);border-radius:20px;transform:rotate(-4deg) translate(-10px,10px);opacity:.6}
+.photo{position:relative}
+.hi{position:absolute;bottom:18px;inset-inline-end:-12px;background:var(--orange);color:var(--on-orange);font-weight:800;padding:8px 16px;border-radius:999px;transform:rotate(-6deg);box-shadow:0 8px 20px rgba(0,0,0,.35);animation:bob 3s ease-in-out infinite;white-space:nowrap}
+@keyframes bob{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-6px)}}
+@media(max-width:760px){.photo-wrap{max-width:320px;width:100%;margin:0 auto}.hi{inset-inline-end:-4px}}
+/* Step numbers + dashed path between steps */
+.step{position:relative}
+.num{transition:transform .3s}
+.step:hover .num{transform:rotate(-8deg) scale(1.1)}
+/* Sections slide in as you scroll */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.glow,.mq-track,.pain i,.hi,.play::before{animation:none}.scribble::after{animation:none;clip-path:none}}
 dialog{border:0;padding:0;background:transparent;width:min(94vw,1200px);max-width:none;max-height:92vh;overflow:visible}
 dialog::backdrop{background:rgba(3,10,11,.88)}
 dialog img{width:100%;height:auto;max-height:88vh;object-fit:contain;border-radius:12px;margin:0 auto}
@@ -190,6 +237,7 @@ dialog button{position:absolute;top:8px;inset-inline-end:8px;background:var(--ca
 </nav>
 
 <header class="hero">
+  <div class="glow g1"></div><div class="glow g2"></div>
   <div class="wrap">
     <h1 data-i18n="heroTitle"></h1>
     <p class="sub" data-i18n="heroSub"></p>
@@ -201,6 +249,7 @@ dialog button{position:absolute;top:8px;inset-inline-end:8px;background:var(--ca
     <div class="stats" id="stats"></div>
   </div>
 </header>
+<div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
 
 <section class="alt">
   <div class="wrap">
@@ -229,7 +278,7 @@ dialog button{position:absolute;top:8px;inset-inline-end:8px;background:var(--ca
 
 <section class="alt">
   <div class="wrap about">
-    <div class="photo" id="photo"></div>
+    <div class="photo-wrap"><div class="photo" id="photo"></div><span class="hi" data-i18n="hiTag"></span></div>
     <div>
       <h2 data-i18n="aboutTitle"></h2>
       <p data-i18n="aboutP1"></p>
@@ -410,91 +459,95 @@ const FEEDBACK = [];
 const T = {
   ar:{
     brand:'اسلام <span>اشرف</span>', navCta:'احجز مكالمتك', eyebrow:'ميديا باينج لبراندات الفاشون',
-    heroTitle:'<bdi dir="ltr"><span class="hl">Business Partner</span>,<br>Not just a Media Buyer</bdi>',
-    heroSub:'لو إنت صاحب براند فاشون، وبتصرف Budget على الـAds كل شهر، الفيديو ده ليك.',
-    vslPh:'الفيديو قريبًا', cta:'احجز مكالمتك دلوقتي', heroNote:'بياخد دقيقة واحدة. من غير أي التزام.',
-    painTitle:'ده بيحصل <span class="hl">معاك؟</span>', painSub:'أكيد مر عليك حاجة من دول...',
-    p1:'أيام المبيعات فيها كويسة جدًا، وأيام تانية تلاقي الأرقام وقعت فجأة.',
-    p2:'كل ما بتحاول تزود الـBudget علشان تعمل Scaling للبراند، تلاقي الـCPA بدأ يعلى والـROAS بيقل.',
-    p3:'بتغير في الـCampaigns وتجرب Creatives جديدة، وتفضل مش عارف إيه اللي فعلًا مأثر على النتائج، وإيه اللي محتاج تشتغل عليه الأول.',
-    p4:'بتصرف Budget أكتر، ولسه بتواجه نفس المشاكل، ومش عارف إزاي تحافظ على مبيعات مستقرة وتعمل Scaling للبراند.',
-    painCallout:'لو الكلام ده قريب من اللي بيحصل معاك، فالمشكلة غالبًا مش في الـBudget. المشكلة في <span class="hl">طريقة إدارة الماركتينج والـAds</span> من الأساس.',
-    sysTitle:'الإعلانات جزء من <span class="hl">منظومة أكبر</span>',
-    sysSub:'الميديا باينج مش مجرد إننا نعمل Campaign، نختار Audience، نحط Budget ونستنى المبيعات. النتيجة بتتأثر بكل دول، وعشان كده مش كل مشكلة حلها نغير الكامبين أو نزود الميزانية.',
-    c1:'المنتج', c2:'الأوفر', c3:'الكرييتيفز', c4:'رحلة العميل', c5:'تجربة الموقع', c6:'تحليل الأرقام والقرارات',
-    photoPh:'صورتك هنا',
-    aboutTitle:'أنا <span class="hl">اسلام اشرف</span>',
-    aboutP1:'ميديا باير بشتغل مع براندات الإي كوميرس، وبشكل أساسي براندات الفاشون، علشان أساعدهم يطوروا أداء إعلاناتهم ويبنوا نظام ماركتينج أكفأ وقابل للتوسع.',
-    aboutP2:'طريقة شغلي مش قائمة على تشغيل الإعلانات وخلاص. بنبدأ بفهم البراند نفسه، وبعدها نبني الاستراتيجية المناسبة لمرحلته.',
-    hTitle:'النتايج دي <span class="hl">مش صدفة</span>', hSub:'وراها نظام واضح بمشي بيه مع أي كلاينت، في 3 مراحل.',
-    h1:'Analysis', h1p:'بنفهم البراند والمرحلة اللي هو فيها وأهدافه، ونراجع الـCampaigns، الـProducts، الـOffers، الـWebsite، والسوق والمنافسين، ونعرف العميل بيخرج قبل الشراء فين وليه.',
-    h2:'Strategy', h2p:'بنحدد هنشتغل على أنهي Offers، وهنختبر أنهي Angles، وإزاي نوزع الـBudget، ونرتب الأولويات علشان كل تيست يبقى ليه هدف واضح.',
-    h3:'<bdi dir="ltr">Testing & Optimization</bdi>', h3p:'بنختبر الـCreatives، الـAngles، والـOffers، ونتابع الـCPA والـROAS باستمرار، ونقرر بالداتا نكمل على إيه، نغير إيه، وإمتى نزود الـBudget.',
-    resTitle:'نتايج <span class="hl">حقيقية</span>', resSub:'أرقام حقيقية من الحسابات الإعلانية لبراندات اشتغلنا معاها، وكل نتيجة معاها السكرين شوت كدليل.',
+    heroTitle:'<bdi dir="ltr"><span class="hl scribble">Business Partner</span>,<br>Not just a Media Buyer</bdi>',
+    heroSub:'لو عندك براند فاشون وبتصرف على الإعلانات كل شهر، الفيديو ده معمول ليك.',
+    vslPh:'الفيديو قريبًا', cta:'احجز مكالمتك دلوقتي', heroNote:'دقيقة واحدة بس، ومن غير أي التزام.',
+    painTitle:'ده بيحصل <span class="hl">معاك؟</span>', painSub:'أغلب أصحاب البراندات اللي بكلمهم بيقولولي حاجة من دول:',
+    p1:'يوم المبيعات فيه نار، واليوم اللي بعده الأرقام تقع ومش عارف ليه.',
+    p2:'كل ما تزوّد الـBudget عشان تكبر، الـCPA يعلى والـROAS ينزل.',
+    p3:'بتغيّر في الكامبينز وتجرب Creatives جديدة، ولسه مش عارف إيه اللي بيفرق فعلًا، ولا تبدأ بإيه.',
+    p4:'بتصرف أكتر والمشاكل هي هي، ومش عارف تثبّت المبيعات وتكبر في نفس الوقت.',
+    painCallout:'لو حاسس إن الكلام ده عنك، فالمشكلة غالبًا مش في الـBudget. المشكلة في <span class="hl">طريقة إدارة الماركتينج والإعلانات</span> من الأساس.',
+    sysTitle:'الإعلانات <span class="hl">حتة واحدة</span> من الصورة',
+    sysSub:'الميديا باينج مش إنك تعمل كامبين، تختار أوديانس، تحط Budget وتقعد تستنى. لو المنتج أو الأوفر أو الموقع فيهم مشكلة، مش هيفرق تغيّر الكامبين ولا تزوّد الميزانية.',
+    c1:'المنتج', c2:'الأوفر', c3:'الكرييتيفز', c4:'رحلة العميل', c5:'تجربة الموقع', c6:'الأرقام والقرارات',
+    photoPh:'صورتك هنا', hiTag:'أهلًا، ده أنا 👋',
+    aboutTitle:'أهلًا، أنا <span class="hl">اسلام اشرف</span>',
+    aboutP1:'ميديا باير، وشغلي كله تقريبًا مع براندات الإي كوميرس، وأغلبها براندات فاشون. اللي بعمله ببساطة: إن إعلاناتك تجيب مبيعات بجد، والبراند يكبر على أساس ثابت.',
+    aboutP2:'أنا مش بشغّل إعلانات وخلاص. أول حاجة بفهم البراند كويس، وبعدها نحط مع بعض الخطة اللي تناسب المرحلة اللي إنت فيها.',
+    hTitle:'النتايج دي <span class="hl">مش صدفة</span>', hSub:'ده اللي بعمله مع أي براند بشتغل معاه، على 3 مراحل:',
+    h1:'Analysis', h1p:'بفهم البراند: هو فين دلوقتي وعايز يوصل لفين. ببص على الكامبينز، المنتجات، الأوفرز، الموقع والمنافسين، وأعرف العميل بيقفل الصفحة فين وليه قبل ما يشتري.',
+    h2:'Strategy', h2p:'بنحدد هنركز على أنهي أوفرز، وهنجرب أنهي Angles، والـBudget هيتوزع إزاي، عشان كل تيست يبقى ليه هدف واضح.',
+    h3:'<bdi dir="ltr">Testing & Optimization</bdi>', h3p:'بنجرب Creatives وAngles وأوفرز، وعيني على الـCPA والـROAS طول الوقت. والأرقام هي اللي تقول نكمل في إيه، نغيّر إيه، وإمتى نزوّد الـBudget.',
+    resTitle:'نتايج <span class="hl">حقيقية</span>', resSub:'دي أرقام من الحسابات الإعلانية لبراندات اشتغلت معاها، ومع كل واحدة السكرين شوت من الـAds Manager. شوف بنفسك.',
     shotPh:'سكرين شوت من Ads Manager', seeShot:'شوف السكرين شوت ←',
     fbTitle:'رأي <span class="hl">العملاء</span>', fbSub:'رسايل حقيقية من أصحاب البراندات بعد شغلنا معاهم.',
     fbPh:'سكرين شوت فيدباك عميل',
-    fitTitle:'مناسب <span class="hl">ليك؟</span>', fitSub:'بشتغل مع عدد محدود من البراندات، علشان كده مهم نكون مناسبين لبعض.',
-    fitYes:'مناسب ليك لو', y1:'عندك براند فاشون أو إي كوميرس شغال وبيبيع بالفعل.', y2:'بتصرف على الإعلانات كل شهر وعايز تكبر.', y3:'عايز قرارات مبنية على أرقام، مش تخمين.',
-    fitNo:'مش مناسب لو', n1:'لسه بتبدأ من الصفر ومعندكش منتج متجرّب.', n2:'مستني نتايج سحرية في أسبوع.', n3:'مش مستعد تختبر وتطور الأوفر والكرييتيفز.',
+    fitTitle:'مناسب <span class="hl">ليك؟</span>', fitSub:'أنا مش بشتغل مع أي حد. بشتغل مع عدد محدود من البراندات عشان أقدر أركز مع كل واحد، فلازم نكون مناسبين لبعض.',
+    fitYes:'مناسب ليك لو', y1:'عندك براند فاشون أو إي كوميرس شغال وبيبيع بالفعل.', y2:'بتصرف على الإعلانات كل شهر ونفسك تكبر.', y3:'عايز قرارات مبنية على أرقام، مش تخمين.',
+    fitNo:'مش مناسب لو', n1:'لسه بتبدأ من الصفر ومعندكش منتج متجرّب.', n2:'مستني معجزة في أسبوع.', n3:'مش مستعد تجرب وتغيّر في الأوفر والكرييتيفز.',
     fTitle:'احجز <span class="hl">مكالمتك دلوقتي</span>',
     fSub:'جاوب على كام سؤال عن البراند بتاعك. هنراجع البيانات، ولو شايفين إن في Fit بينا هنتواصل معاك نحدد ميتينج.',
-    bonus:'في الميتينج هنراجع حسابك الإعلاني ونقولك <b>أهم 3 حاجات تقدر تحسنها فورًا</b>، حتى لو مشتغلناش مع بعض.',
+    bonus:'في المكالمة هبص على حسابك الإعلاني وأقولك <b>أهم 3 حاجات تقدر تحسنها على طول</b>، حتى لو مكملناش مع بعض.',
     lName:'الاسم', lBiz:'اسم البراند', lPhone:'رقم الواتساب', lEmail:'الإيميل', lSite:'لينك الموقع أو الإنستجرام',
     lBudget:'ميزانية الإعلانات الشهرية', bSel:'اختار', b1:'أقل من 20 ألف جنيه', b2:'20 – 50 ألف جنيه', b3:'50 – 150 ألف جنيه', b4:'أكتر من 150 ألف جنيه',
-    lGoal:'إيه أكبر تحدي بيواجهك في الإعلانات دلوقتي؟', phGoal:'المبيعات مش مستقرة، الـ ROAS بيقل لما بزود الميزانية...',
-    submit:'ابعت طلبي', okT:'تم استلام طلبك', okP:'خطوة أخيرة: ابعتلي بياناتك على الواتساب علشان أرد عليك أسرع. جاري فتح الواتساب...',
+    lGoal:'إيه أكتر حاجة مضايقاك في الإعلانات دلوقتي؟', phGoal:'المبيعات مش ثابتة، الـ ROAS بيقل لما بزوّد الميزانية...',
+    submit:'ابعت طلبي', okT:'وصلني طلبك', okP:'فاضل حاجة أخيرة: ابعتلي على الواتساب عشان أرد عليك أسرع. بفتحلك الواتساب دلوقتي...',
     waBtn:'كمّل على الواتساب', waHi:'أهلًا اسلام، لسه مقدّم على موقعك.', waGoal:'التحدي',
-    qTitle:'أسئلة <span class="hl">شائعة</span>',
+    qTitle:'أسئلة <span class="hl">بتتسأل كتير</span>',
     fq1:'بتشتغل على أنهي منصات؟', fa1:'أساسًا Meta (فيسبوك وإنستجرام)، وكمان TikTok وSnapchat حسب جمهور البراند.',
-    fq2:'لازم يكون عندي موقع؟', fa2:'الأفضل يكون عندك متجر أونلاين، ولو بتبيع من الإنستجرام بس هنشوف الأنسب ليك في المكالمة.',
-    fq3:'إمتى هشوف نتايج؟', fa3:'أول أسابيع بتكون تيستنج وفهم للأرقام. النتايج المستقرة عادةً بتبان خلال 30 لـ 60 يوم، حسب البراند والأوفر.',
-    fq4:'محتاج ميزانية كبيرة؟', fa4:'لأ. بنبدأ بميزانية مناسبة لمرحلة البراند، وبنزوّد بس على اللي بيحقق ربح.',    cTitle:'جاهز تحوّل إعلاناتك لـ<span class="hl">مبيعات ثابتة؟</span>', cSub:'الخطوة الجاية بسيطة: املأ الفورم ونشوف إزاي نكبّر البراند بتاعك.',
+    fq2:'لازم يكون عندي موقع؟', fa2:'الأحسن يكون عندك متجر أونلاين. بس لو بتبيع من الإنستجرام بس، هنتكلم في المكالمة ونشوف إيه الأنسب ليك.',
+    fq3:'إمتى هشوف نتايج؟', fa3:'أول كام أسبوع بيبقوا تيستنج وفهم للأرقام. النتايج الثابتة غالبًا بتبان بعد 30 لـ 60 يوم، وده بيختلف حسب البراند والأوفر.',
+    fq4:'محتاج ميزانية كبيرة؟', fa4:'لأ. بنبدأ بميزانية على قد مرحلة البراند، وبنزوّد بس على الحاجة اللي بتجيب ربح.',
+    cTitle:'جاهز إعلاناتك تجيب <span class="hl">مبيعات ثابتة؟</span>', cSub:'املأ الفورم، ونقعد نشوف مع بعض إزاي نكبّر البراند بتاعك.',
+    marquee:['Meta','TikTok','Snapchat','ROAS','Creatives','Scaling','براندات فاشون','إي كوميرس'],
     footName:'اسلام اشرف', footLinks:'روابط سريعة', footTag:'ميديا باينج لبراندات الفاشون',
-    errReq:'الخانة دي مطلوبة', errEmail:'اكتب إيميل صحيح', sending:'جاري الإرسال...', langBtn:'English'
+    errReq:'الخانة دي مطلوبة', errEmail:'اكتب إيميل صحيح', sending:'بيتبعت...', langBtn:'English'
   },
   en:{
     brand:'Eslam <span>Ashraf</span>', navCta:'Book your call', eyebrow:'Media buying for fashion brands',
-    heroTitle:'<span class="hl">Business Partner</span>,<br>Not just a Media Buyer',
-    heroSub:'If you own a fashion brand and spend a budget on ads every month, this video is for you.',
-    vslPh:'Video coming soon', cta:'Book your call now', heroNote:'Takes one minute. No commitment.',
-    painTitle:'Does this sound <span class="hl">familiar?</span>', painSub:"You've probably been through some of these...",
-    p1:'Some days sales are great, and other days the numbers suddenly drop.',
-    p2:'Every time you raise the budget to scale the brand, CPA starts rising and ROAS drops.',
-    p3:"You change campaigns and test new creatives, but you still can't tell what's really driving results, or what to work on first.",
-    p4:"You keep spending more, still face the same problems, and don't know how to keep sales stable and scale the brand.",
-    painCallout:"If any of this is happening, the problem probably isn't your budget. It's <span class=\"hl\">how your marketing and ads are managed</span> in the first place.",
-    sysTitle:'Ads are part of a <span class="hl">bigger system</span>',
-    sysSub:"Media buying isn't just a campaign, an audience and a budget. Results depend on all of these, so not every sales problem is fixed by changing the campaign or raising the budget.",
-    c1:'Product', c2:'Offer', c3:'Creatives', c4:'Customer journey', c5:'Website experience', c6:'Data and decisions',
-    photoPh:'Your photo here',
-    aboutTitle:'I\'m <span class="hl">Eslam Ashraf</span>',
-    aboutP1:'A media buyer working with e-commerce brands, mainly fashion brands, helping them improve ad performance and build a more efficient, scalable marketing system.',
-    aboutP2:"I don't just run ads. We start by understanding the brand itself, then build the strategy that fits its stage.",
-    hTitle:'These results are <span class="hl">no accident</span>', hSub:'Behind them is a clear system I follow with every client, in 3 stages.',
-    h1:'Analysis', h1p:"We understand the brand, its stage and goals, and review the campaigns, products, offers, website, market and competitors, including where and why customers leave before buying.",
-    h2:'Strategy', h2p:'We decide which offers to work on, which angles to test and how to split the budget, and set priorities so every test has a clear goal.',
-    h3:'Testing and Optimization', h3p:'We test creatives, angles and offers, track CPA and ROAS continuously, and let the data decide what to keep, what to change, and when to raise the budget.',
-    resTitle:'Real <span class="hl">results</span>', resSub:'Real numbers from the ad accounts of brands we worked with, each with its screenshot as proof.',
+    heroTitle:'<span class="hl scribble">Business Partner</span>,<br>Not just a Media Buyer',
+    heroSub:'Own a fashion brand and spend on ads every month? This video is for you.',
+    vslPh:'Video coming soon', cta:'Book your call now', heroNote:'Takes a minute. No strings attached.',
+    painTitle:'Does this sound <span class="hl">familiar?</span>', painSub:'Most brand owners I talk to tell me at least one of these:',
+    p1:"One day sales are on fire, the next day the numbers drop and you don't know why.",
+    p2:'Every time you raise the budget to grow, CPA goes up and ROAS goes down.',
+    p3:"You keep changing campaigns and testing new creatives, and you still can't tell what actually makes the difference, or where to start.",
+    p4:"You're spending more, the problems are the same, and you can't keep sales steady while you grow.",
+    painCallout:"If this sounds like you, the problem probably isn't your budget. It's <span class=\"hl\">how your marketing and ads are run</span> in the first place.",
+    sysTitle:'Ads are just <span class="hl">one piece</span> of the picture',
+    sysSub:"Media buying isn't launching a campaign, picking an audience, setting a budget and waiting. If the product, the offer or the website has a problem, changing the campaign or raising the budget won't fix it.",
+    c1:'Product', c2:'Offer', c3:'Creatives', c4:'Customer journey', c5:'Website experience', c6:'Numbers and decisions',
+    photoPh:'Your photo here', hiTag:"Hi, that's me 👋",
+    aboutTitle:'Hi, I\'m <span class="hl">Eslam Ashraf</span>',
+    aboutP1:"I'm a media buyer. Almost all my work is with e-commerce brands, most of them fashion. What I do is simple: make your ads bring in real sales, and help the brand grow on solid ground.",
+    aboutP2:"I don't just run ads. First I get to know the brand properly, then we build the plan that fits where you are right now.",
+    hTitle:'These results are <span class="hl">no accident</span>', hSub:"Here's what I do with every brand I work with, in 3 stages:",
+    h1:'Analysis', h1p:'I get to know the brand: where it is now and where it wants to go. I look at the campaigns, products, offers, website and competitors, and find where customers drop off before buying, and why.',
+    h2:'Strategy', h2p:"We decide which offers to focus on, which angles to test and how to split the budget, so every test has a clear goal.",
+    h3:'Testing and Optimization', h3p:'We test creatives, angles and offers, and I keep an eye on CPA and ROAS all the time. The numbers decide what we keep, what we change, and when we raise the budget.',
+    resTitle:'Real <span class="hl">results</span>', resSub:"These numbers come from the ad accounts of brands I've worked with, each with its Ads Manager screenshot. See for yourself.",
     shotPh:'Ads Manager screenshot', seeShot:'See the screenshot →',
     fbTitle:'What clients <span class="hl">say</span>', fbSub:'Real messages from brand owners after working together.',
     fbPh:'Client feedback screenshot',
-    fitTitle:'Is this <span class="hl">for you?</span>', fitSub:'I work with a limited number of brands, so it matters that we\'re a good fit.',
+    fitTitle:'Is this <span class="hl">for you?</span>', fitSub:"I don't work with everyone. I keep it to a limited number of brands so I can focus on each one, so we need to be a good fit.",
     fitYes:'A good fit if', y1:'You run a fashion or e-commerce brand that already sells.', y2:'You spend on ads every month and want to grow.', y3:'You want decisions based on numbers, not guesswork.',
-    fitNo:'Not a fit if', n1:"You're starting from zero without a proven product.", n2:'You expect magic results in a week.', n3:"You're not ready to test and improve offers and creatives.",
+    fitNo:'Not a fit if', n1:"You're starting from zero without a proven product.", n2:"You're waiting for a miracle in a week.", n3:"You're not ready to test and change your offers and creatives.",
     fTitle:'Book <span class="hl">your call now</span>',
     fSub:"Answer a few questions about your brand. We'll review it, and if we're a good fit, we'll contact you to book a meeting.",
-    bonus:"On the call we'll review your ad account and tell you <b>the 3 things you can improve right away</b>, even if we don't work together.",
+    bonus:"On the call I'll look at your ad account and tell you <b>the 3 things you can fix right away</b>, even if we don't end up working together.",
     lName:'Name', lBiz:'Brand name', lPhone:'WhatsApp number', lEmail:'Email', lSite:'Store or Instagram link',
     lBudget:'Monthly ad budget', bSel:'Choose one', b1:'Less than EGP 20K', b2:'EGP 20K – 50K', b3:'EGP 50K – 150K', b4:'More than EGP 150K',
-    lGoal:"What's your biggest ads challenge right now?", phGoal:'Sales aren\'t stable, ROAS drops when I raise the budget...',
-    submit:'Send my application', okT:'Application received', okP:'One last step: send me your details on WhatsApp so I can reply faster. Opening WhatsApp...',
+    lGoal:"What's bugging you most about your ads right now?", phGoal:"Sales aren't steady, ROAS drops when I raise the budget...",
+    submit:'Send my application', okT:'Got it!', okP:'One last thing: message me on WhatsApp so I can get back to you faster. Opening WhatsApp...',
     waBtn:'Continue on WhatsApp', waHi:'Hi Eslam, I just applied on your website.', waGoal:'Challenge',
-    qTitle:'Frequently asked <span class="hl">questions</span>',
+    qTitle:'Questions I get <span class="hl">a lot</span>',
     fq1:'Which platforms do you run ads on?', fa1:'Mainly Meta (Facebook and Instagram), plus TikTok and Snapchat depending on your audience.',
-    fq2:'Do I need a website?', fa2:"An online store is best. If you only sell through Instagram, we'll figure out what fits you on the call.",
-    fq3:'How soon will I see results?', fa3:'The first weeks are testing and learning the numbers. Stable results usually show within 30 to 60 days, depending on the brand and offer.',
-    fq4:'Do I need a big budget?', fa4:"No. We start with a budget that fits your brand's stage and only scale what's profitable.",    cTitle:'Ready to turn your ads into <span class="hl">steady sales?</span>', cSub:"The next step is simple: fill in the form and let's see how to grow your brand.",
+    fq2:'Do I need a website?', fa2:"An online store is best. If you only sell on Instagram, we'll talk it through on the call and see what works for you.",
+    fq3:'How soon will I see results?', fa3:'The first few weeks are testing and learning the numbers. Steady results usually show after 30 to 60 days, depending on the brand and the offer.',
+    fq4:'Do I need a big budget?', fa4:"No. We start with a budget that fits your brand's stage, and only scale what's making a profit.",
+    cTitle:'Ready for ads that bring <span class="hl">steady sales?</span>', cSub:"Fill in the form and let's figure out together how to grow your brand.",
+    marquee:['Meta','TikTok','Snapchat','ROAS','Creatives','Scaling','Fashion brands','E-commerce'],
     footName:'Eslam Ashraf', footLinks:'Quick links', footTag:'Media buying for fashion brands',
     errReq:'This field is required', errEmail:'Enter a valid email', sending:'Sending...', langBtn:'العربية'
   }
@@ -539,7 +592,54 @@ function renderData(){
   const img = new Image(); img.src = PHOTO; img.alt = 'Eslam Ashraf';
   img.onerror = () => { ph.textContent = T[lang].photoPh; };
   ph.appendChild(img);
+  // moving strip (items repeated so the loop is seamless)
+  const items = T[L].marquee.map(w => `<span>${w}</span>`).join('');
+  $('#mq').innerHTML = items + items + items + items;
+  countStats();
+  reveal();
 }
+
+// Numbers under the video count up the first time they're seen
+let counted = false;
+function countStats(){
+  const els = document.querySelectorAll('#stats b');
+  if (counted || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return;
+    io.disconnect(); counted = true;
+    document.querySelectorAll('#stats b').forEach(b => {
+      const m = b.textContent.match(/^(\D*)(\d+)(.*)$/); if (!m) return;
+      const end = +m[2], t0 = performance.now(), dur = 1400;
+      const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        b.textContent = m[1] + Math.round(end * e) + m[3]; if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }, { threshold: .4 });
+  if (els[0]) io.observe(els[0].closest('.stats'));
+}
+
+// Sections and cards slide in as you scroll
+const rvIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { const el = e.target; el.classList.add('in'); rvIO.unobserve(el); setTimeout(() => el.style.transitionDelay = '', 1300); }
+}), { threshold: .12, rootMargin: '0px 0px -40px 0px' }) : null;
+function reveal(){
+  if (!rvIO) return;
+  const sel = 'section h2, section .sec-sub, .pain, .callout, .chip, .photo-wrap, .about h2 ~ p, .step, .card, .fit-col, .form-box, details, .stat, .final .btn';
+  document.querySelectorAll(sel).forEach(el => {
+    if (el.classList.contains('rv')) return;
+    const sibs = [...el.parentElement.children].filter(c => c.matches(sel));
+    el.style.transitionDelay = Math.min(sibs.indexOf(el), 5) * 90 + 'ms';
+    el.classList.add('rv'); rvIO.observe(el);
+  });
+}
+
+// The "system" chips light up one after another
+setInterval(() => {
+  const chips = [...document.querySelectorAll('.chip')]; if (!chips.length) return;
+  const i = chips.findIndex(c => c.classList.contains('on'));
+  chips.forEach(c => c.classList.remove('on'));
+  chips[(i + 1) % chips.length].classList.add('on');
+}, 1500);
 
 // The site always opens in Arabic; the "English" button switches to English.
 let lang = 'ar';
