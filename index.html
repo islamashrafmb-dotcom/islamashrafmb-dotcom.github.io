@@ -36,6 +36,14 @@ h2{font-size:clamp(26px,4vw,38px);text-align:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 28px;border-radius:12px;font-weight:800;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:background .15s,transform .15s}
 .btn-o{background:var(--orange);color:var(--on-orange)}
 .btn-o:hover{background:var(--orange-dark);transform:translateY(-1px)}
+/* Main "book your call" buttons: glowing pulse + light sweep so they catch the eye */
+.btn-cta{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#FDBA74,var(--orange) 45%,var(--orange-dark));animation:ctaGlow 2s ease-in-out infinite,ctaBreathe 2s ease-in-out infinite}
+.btn-cta::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:ctaShine 3s ease-in-out infinite;z-index:-1;pointer-events:none}
+.btn-cta:hover{animation-play-state:paused;transform:translateY(-2px) scale(1.03);box-shadow:0 0 0 6px rgba(251,146,60,.25),0 10px 34px rgba(251,146,60,.55)}
+@keyframes ctaGlow{0%,100%{box-shadow:0 0 0 0 rgba(251,146,60,.55),0 6px 22px rgba(251,146,60,.35)}50%{box-shadow:0 0 0 12px rgba(251,146,60,0),0 8px 34px rgba(251,146,60,.6)}}
+@keyframes ctaBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes ctaShine{0%,55%{left:-60%}100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.btn-cta,.btn-cta::after{animation:none}.btn-cta{box-shadow:0 6px 26px rgba(251,146,60,.5)}}
 .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line);padding:9px 14px;font-size:14px;border-radius:10px}
 .btn-ghost:hover{border-color:var(--teal)}
 
@@ -169,7 +177,7 @@ dialog button{position:absolute;top:8px;inset-inline-end:8px;background:var(--ca
     <p class="sub" data-i18n="heroSub"></p>
     <div class="vsl" id="vsl"><div class="vsl-ph"><div class="play"></div><span data-i18n="vslPh"></span></div></div>
     <div class="hero-cta">
-      <a href="#apply" class="btn btn-o" data-i18n="cta"></a>
+      <a href="#apply" class="btn btn-o btn-cta" data-i18n="cta"></a>
       <div class="note" data-i18n="heroNote"></div>
     </div>
     <div class="stats" id="stats"></div>
@@ -296,7 +304,7 @@ dialog button{position:absolute;top:8px;inset-inline-end:8px;background:var(--ca
   <div class="wrap">
     <h2 data-i18n="cTitle"></h2>
     <p class="sub" data-i18n="cSub"></p>
-    <a href="#apply" class="btn btn-o" data-i18n="cta"></a>
+    <a href="#apply" class="btn btn-o btn-cta" data-i18n="cta"></a>
   </div>
 </section>
 
