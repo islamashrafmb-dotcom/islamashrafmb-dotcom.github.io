@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -262,11 +262,7 @@ dialog button{position:absolute;top:8px;inset-inline-end:8px;background:var(--ca
           <div class="field"><label for="f-name" data-i18n="lName"></label><input id="f-name" name="name" required autocomplete="name"><div class="err"></div></div>
           <div class="field"><label for="f-biz" data-i18n="lBiz"></label><input id="f-biz" name="business" required autocomplete="organization"><div class="err"></div></div>
         </div>
-        <div class="row">
-          <div class="field"><label for="f-phone" data-i18n="lPhone"></label><input id="f-phone" name="whatsapp" type="tel" required autocomplete="tel" placeholder="+20 100 000 0000" dir="ltr"><div class="err"></div></div>
-          <div class="field"><label for="f-email" data-i18n="lEmail"></label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="name@brand.com" dir="ltr"><div class="err"></div></div>
-        </div>
-        <div class="field"><label for="f-site" data-i18n="lSite"></label><input id="f-site" name="website" required dir="ltr" placeholder="yourbrand.com / instagram.com/yourbrand"><div class="err"></div></div>
+        <div class="field"><label for="f-phone" data-i18n="lPhone"></label><input id="f-phone" name="whatsapp" type="tel" required autocomplete="tel" placeholder="+20 100 000 0000" dir="ltr"><div class="err"></div></div>
         <div class="field"><label for="f-budget" data-i18n="lBudget"></label>
           <select id="f-budget" name="budget" required>
             <option value="" data-i18n="bSel"></option>
@@ -375,10 +371,10 @@ const FEEDBACK = [];
 
 const T = {
   ar:{
-    brand:'اسلام <span>اشرف</span>', navCta:'احجز مكالمة', eyebrow:'ميديا باينج لبراندات الفاشون',
+    brand:'اسلام <span>اشرف</span>', navCta:'احجز مكالمتك', eyebrow:'ميديا باينج لبراندات الفاشون',
     heroTitle:'<bdi dir="ltr"><span class="hl">Business Partner</span>,<br>Not just a Media Buyer</bdi>',
     heroSub:'لو إنت صاحب براند فاشون، وبتصرف Budget على الـAds كل شهر، الفيديو ده ليك.',
-    vslPh:'الفيديو قريبًا', cta:'قدّم على مكالمة استراتيجية مجانية', heroNote:'بياخد دقيقة واحدة. من غير أي التزام.',
+    vslPh:'الفيديو قريبًا', cta:'احجز مكالمتك دلوقتي', heroNote:'بياخد دقيقة واحدة. من غير أي التزام.',
     painTitle:'ده بيحصل <span class="hl">معاك؟</span>', painSub:'أكيد مر عليك حاجة من دول...',
     p1:'أيام المبيعات فيها كويسة جدًا، وأيام تانية تلاقي الأرقام وقعت فجأة.',
     p2:'كل ما بتحاول تزود الـBudget علشان تعمل Scaling للبراند، تلاقي الـCPA بدأ يعلى والـROAS بيقل.',
@@ -403,7 +399,7 @@ const T = {
     fitTitle:'مناسب <span class="hl">ليك؟</span>', fitSub:'بشتغل مع عدد محدود من البراندات، علشان كده مهم نكون مناسبين لبعض.',
     fitYes:'مناسب ليك لو', y1:'عندك براند فاشون أو إي كوميرس شغال وبيبيع بالفعل.', y2:'بتصرف على الإعلانات كل شهر وعايز تكبر.', y3:'عايز قرارات مبنية على أرقام، مش تخمين.',
     fitNo:'مش مناسب لو', n1:'لسه بتبدأ من الصفر ومعندكش منتج متجرّب.', n2:'مستني نتايج سحرية في أسبوع.', n3:'مش مستعد تختبر وتطور الأوفر والكرييتيفز.',
-    fTitle:'قدّم على <span class="hl">مكالمة استراتيجية مجانية</span>',
+    fTitle:'احجز <span class="hl">مكالمتك دلوقتي</span>',
     fSub:'جاوب على كام سؤال عن البراند بتاعك. هنراجع البيانات، ولو شايفين إن في Fit بينا هنتواصل معاك نحدد ميتينج.',
     bonus:'في الميتينج هنراجع حسابك الإعلاني ونقولك <b>أهم 3 حاجات تقدر تحسنها فورًا</b>، حتى لو مشتغلناش مع بعض.',
     lName:'الاسم', lBiz:'اسم البراند', lPhone:'رقم الواتساب', lEmail:'الإيميل', lSite:'لينك الموقع أو الإنستجرام',
@@ -422,10 +418,10 @@ const T = {
     errReq:'الخانة دي مطلوبة', errEmail:'اكتب إيميل صحيح', sending:'جاري الإرسال...', langBtn:'English'
   },
   en:{
-    brand:'Eslam <span>Ashraf</span>', navCta:'Book a call', eyebrow:'Media buying for fashion brands',
+    brand:'Eslam <span>Ashraf</span>', navCta:'Book your call', eyebrow:'Media buying for fashion brands',
     heroTitle:'<span class="hl">Business Partner</span>,<br>Not just a Media Buyer',
     heroSub:'If you own a fashion brand and spend a budget on ads every month, this video is for you.',
-    vslPh:'Video coming soon', cta:'Apply for a free strategy call', heroNote:'Takes one minute. No commitment.',
+    vslPh:'Video coming soon', cta:'Book your call now', heroNote:'Takes one minute. No commitment.',
     painTitle:'Does this sound <span class="hl">familiar?</span>', painSub:"You've probably been through some of these...",
     p1:'Some days sales are great, and other days the numbers suddenly drop.',
     p2:'Every time you raise the budget to scale the brand, CPA starts rising and ROAS drops.',
@@ -450,7 +446,7 @@ const T = {
     fitTitle:'Is this <span class="hl">for you?</span>', fitSub:'I work with a limited number of brands, so it matters that we\'re a good fit.',
     fitYes:'A good fit if', y1:'You run a fashion or e-commerce brand that already sells.', y2:'You spend on ads every month and want to grow.', y3:'You want decisions based on numbers, not guesswork.',
     fitNo:'Not a fit if', n1:"You're starting from zero without a proven product.", n2:'You expect magic results in a week.', n3:"You're not ready to test and improve offers and creatives.",
-    fTitle:'Apply for a <span class="hl">free strategy call</span>',
+    fTitle:'Book <span class="hl">your call now</span>',
     fSub:"Answer a few questions about your brand. We'll review it, and if we're a good fit, we'll contact you to book a meeting.",
     bonus:"On the call we'll review your ad account and tell you <b>the 3 things you can improve right away</b>, even if we don't work together.",
     lName:'Name', lBiz:'Brand name', lPhone:'WhatsApp number', lEmail:'Email', lSite:'Store or Instagram link',
@@ -511,8 +507,8 @@ function renderData(){
   ph.appendChild(img);
 }
 
-// The site always opens in English; the "العربية" button switches to Arabic.
-let lang = 'en';
+// The site always opens in Arabic; the "English" button switches to English.
+let lang = 'ar';
 try { localStorage.removeItem('lang'); } catch(e){}
 
 // In Arabic text, wrap English words (Budget, ROAS, Creatives...) so they keep their place in the sentence
@@ -571,7 +567,6 @@ form.addEventListener('submit', async ev => {
   const msg = [d.waHi, '',
     d.lName + ': ' + fd.get('name'),
     d.lBiz + ': ' + fd.get('business'),
-    d.lSite + ': ' + fd.get('website'),
     d.lBudget + ': ' + budgetText,
     fd.get('goal') ? d.waGoal + ': ' + fd.get('goal') : ''
   ].filter((x, i) => x || i === 1).join('\n');
